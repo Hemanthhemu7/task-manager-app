@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Responsive Task Manager web app with priorities, due dates, filters, dark/light theme, CSV export, and JSON backup using Local Storage.">
+  <meta name="theme-color" content="#0f172a">
+  <title>TaskFlow | Task Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">TF</div>
+        <div>
+          <h1>TaskFlow</h1>
+          <p>Plan, prioritize, and complete your daily tasks</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-ghost" id="themeToggle" aria-label="Toggle color theme">
+          🌙 Dark
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Dashboard Stats -->
+    <section class="stats-grid" aria-label="Task summary">
+      <article class="stat-card">
+        <span class="stat-label">Total Tasks</span>
+        <strong class="stat-value" id="statTotal">0</strong>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Active</span>
+        <strong class="stat-value accent-blue" id="statActive">0</strong>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Completed</span>
+        <strong class="stat-value accent-green" id="statCompleted">0</strong>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">High Priority</span>
+        <strong class="stat-value accent-amber" id="statHigh">0</strong>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Overdue</span>
+        <strong class="stat-value accent-red" id="statOverdue">0</strong>
+      </article>
+    </section>
+
+    <!-- Progress Bar -->
+    <section class="panel progress-panel" aria-label="Overall progress">
+      <div class="progress-head">
+        <span>Completion Progress</span>
+        <strong id="progressLabel">0%</strong>
+      </div>
+      <div class="progress-track" role="progressbar" id="progressBarWrap" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </section>
+
+    <!-- Add / Edit Task Form -->
+    <section class="panel" aria-labelledby="formHeading">
+      <div class="panel-head">
+        <div>
+          <h2 id="formHeading">Add New Task</h2>
+          <p class="panel-subtitle">Tasks are saved automatically in your browser.</p>
+        </div>
+      </div>
+
+      <form id="taskForm" class="task-form">
+        <div class="form-grid">
+          <div class="form-field form-field-wide">
+            <label for="taskTitle">Task Title <span class="required">*</span></label>
+            <input type="text" id="taskTitle" maxlength="100" placeholder="e.g., Complete Python practice assignment" required>
+          </div>
+          <div class="form-field">
+            <label for="taskCategory">Category</label>
+            <select id="taskCategory">
+              <option value="Study">Study</option>
+              <option value="Work">Work</option>
+              <option value="Personal">Personal</option>
+              <option value="IT">IT</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="taskPriority">Priority</label>
+            <select id="taskPriority">
+              <option value="Medium">Medium</option>
+              <option value="High">High</option>
+              <option value="Low">Low</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="taskDueDate">Due Date</label>
+            <input type="date" id="taskDueDate">
+          </div>
+          <div class="form-field form-field-wide">
+            <label for="taskNotes">Notes (optional)</label>
+            <textarea id="taskNotes" rows="2" maxlength="500" placeholder="Add helpful details or checklist notes..."></textarea>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="submitBtn">Add Task</button>
+          <button type="button" class="btn btn-secondary" id="cancelEditBtn" hidden>Cancel Edit</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Task List & Controls -->
+    <section class="panel" aria-labelledby="listHeading">
+      <div class="panel-head list-head">
+        <div>
+          <h2 id="listHeading">Your Tasks</h2>
+          <p class="panel-subtitle" id="listCount">Showing 0 tasks</p>
+        </div>
+        <div class="toolbar-actions">
+          <button type="button" class="btn btn-secondary btn-sm" id="exportCsvBtn">Export CSV</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="backupJsonBtn">Backup JSON</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="restoreJsonBtn">Restore JSON</button>
+          <input type="file" id="restoreFileInput" accept=".json,application/json" hidden>
+        </div>
+      </div>
+
+      <div class="filters">
+        <input type="search" id="searchInput" placeholder="Search tasks by title, category, or notes..." aria-label="Search tasks">
+        <select id="statusFilter" aria-label="Filter by status">
+          <option value="All">All Statuses</option>
+          <option value="Active">Active</option>
+          <option value="Completed">Completed</option>
+          <option value="Overdue">Overdue</option>
+        </select>
+        <select id="priorityFilter" aria-label="Filter by priority">
+          <option value="All">All Priorities</option>
+          <option value="High">High</option>
+          <option value="Medium">Medium</option>
+          <option value="Low">Low</option>
+        </select>
+        <select id="sortSelect" aria-label="Sort tasks">
+          <option value="newest">Newest First</option>
+          <option value="due">Due Date</option>
+          <option value="priority">Priority</option>
+          <option value="title">Title (A–Z)</option>
+        </select>
+      </div>
+
+      <div class="bulk-bar">
+        <button type="button" class="link-btn" id="markAllDoneBtn">Mark all complete</button>
+        <button type="button" class="link-btn danger-link" id="clearCompletedBtn">Clear completed</button>
+      </div>
+
+      <div id="taskList" class="task-list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>TaskFlow · Built by <a href="https://hemanthhemu7.github.io" target="_blank" rel="noopener noreferrer">Hemanth M</a></span>
+      <span>Stored locally in your browser</span>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
