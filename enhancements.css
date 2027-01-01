@@ -1,0 +1,68 @@
+/* TaskFlow v2.0 — Focus Timer, Productivity Insights, Ctrl+K & Dark Mode */
+.tf-v2-strip {
+  max-width: 1120px;
+  margin: 14px auto 0;
+  padding: 0 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+}
+.tf-v2-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: 0 2px 10px -4px rgba(15, 23, 42, 0.08);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+.tf-v2-card small {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #64748b;
+}
+.tf-v2-card strong {
+  font-size: 20px;
+  font-weight: 800;
+  color: #0f172a;
+}
+.tf-pomo-btn {
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #0f172a;
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tf-pomo-btn:hover { background: #e0e7ff; border-color: #6366f1; }
+.tf-pomo-btn.primary { background: #2563eb; color: #fff; border-color: #2563eb; }
+.tf-fab-bar {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 999;
+  display: flex;
+  gap: 8px;
+}
+.tf-fab {
+  border: 1px solid #cbd5e1;
+  background: #0f172a;
+  color: #fff;
+  border-radius: 999px;
+  padding: 9px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 24px -8px rgba(15, 23, 42, 0.45);
+}
+html.tf-dark body { background: #0b1120 !important; color: #e2e8f0 !important; }
+html.tf-dark .tf-v2-card { background: #111827 !important; border-color: #1f2937 !important; }
+html.tf-dark .tf-v2-card strong { color: #f8fafc !important; }
